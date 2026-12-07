@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elite Investment — لوحة تجريبية</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263650;--gold:#d8b66a;--text:#eef3fb;--muted:#9aabc2;--green:#42c99a;--red:#ef7777;--blue:#77a9ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1220,#101b2d);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{padding:18px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:700;color:var(--gold);letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:4px}
+.wrap{max-width:1180px;margin:28px auto;padding:0 18px}.notice{background:#332b1b;border:1px solid #6b5730;color:#f5dfac;padding:12px 15px;border-radius:12px;font-size:13px;line-height:1.8;margin-bottom:20px}
+.login{max-width:420px;margin:65px auto;background:var(--panel);padding:28px;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 55px #0005}
+h1,h2,h3{margin-top:0}h1{font-size:24px}h2{font-size:19px}p{color:var(--muted);line-height:1.8}
+label{display:block;font-size:13px;color:var(--muted);margin:13px 0 7px}input,select{width:100%;padding:12px;background:#0d1728;border:1px solid var(--line);border-radius:9px;color:var(--text);font:inherit}
+button{border:0;border-radius:9px;padding:11px 16px;font:inherit;cursor:pointer;background:var(--gold);color:#182033;font-weight:700}
+button.secondary{background:#263650;color:var(--text)}button.danger{background:#552c36;color:#ffd9df}button.small{padding:7px 10px;font-size:12px}
+.full{width:100%;margin-top:18px}.muted{color:var(--muted);font-size:12px}.hidden{display:none!important}
+.top-actions{display:flex;gap:9px;align-items:center}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px}
+.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:24px;margin-top:10px;color:var(--gold)}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:16px}.side{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;height:max-content}
+.nav{display:block;width:100%;text-align:right;background:transparent;color:var(--muted);margin:4px 0;font-weight:400}.nav.active,.nav:hover{background:#263650;color:white}
+.content{min-width:0}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:12px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{color:var(--muted);font-weight:400}td{color:#e5edf8}.table-wrap{overflow:auto}
+.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#263650;color:#cbd8eb;font-size:11px}.pill.ok{background:#153d35;color:#83e3c2}.pill.wait{background:#4b3b20;color:#f2d18a}.pill.no{background:#4a2730;color:#ffb1ba}
+.modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:18px}.modalbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;width:min(440px,100%)}
+.empty{padding:25px;text-align:center;color:var(--muted)}footer{text-align:center;color:#71829b;padding:30px;font-size:11px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto;gap:5px}.nav{white-space:nowrap;width:auto}.side h3{display:none}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.stat strong{font-size:20px}.wrap{margin:18px auto;padding:0 12px}}
+</style>
+</head>
+<body>
+<header><div class="brand">ELITE INVESTMENT <small>لوحة إدارة تجريبية</small></div><div class="top-actions"><span class="pill">DEMO · USD</span><button class="secondary small hidden" id="logout" onclick="logout()">تسجيل الخروج</button></div></header>
+<div class="wrap">
+<div class="notice">نسخة تجريبية فقط: البيانات محفوظة محلياً في هذا المتصفح. لا توجد أموال حقيقية أو تحويلات أو تداول أو أرباح فعلية. لا تستخدمها لإدارة أموال العملاء أو كلمات مرور حقيقية.</div>
+<section id="login" class="login">
+<h1>دخول المدير</h1><p>سجّل الدخول إلى لوحة التحكم التجريبية.</p>
+<label>رمز الدخول التجريبي</label><input id="pin" type="password" inputmode="numeric" placeholder="أدخل الرمز 2468">
+<button class="full" onclick="login()">دخول إلى لوحة المدير</button>
+<p class="muted">رمز العرض: 2468 — هذا الرمز ليس حماية أمنية حقيقية.</p><div id="loginErr" class="muted" style="color:#ff9da7"></div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="toolbar"><div><h1 style="margin-bottom:4px">مرحباً بك، مدير Elite</h1><span class="muted">نظرة عامة على بيانات العرض التجريبية</span></div><button onclick="openUser()">＋ إضافة مستخدم</button></div>
+<div class="grid">
+<div class="stat"><span>إجمالي المستخدمين</span><strong id="countUsers">0</strong></div>
+<div class="stat"><span>إجمالي الأرصدة التجريبية</span><strong id="totalBalance">0 USD</strong></div>
+<div class="stat"><span>طلبات الإيداع المعلقة</span><strong id="pendingDeposits">0</strong></div>
+<div class="stat"><span>طلبات السحب المعلقة</span><strong id="pendingWithdrawals">0</strong></div>
+</div>
+<div class="layout">
+<aside class="side"><button class="nav active" data-tab="users" onclick="tab('users',this)">المستخدمون</button><button class="nav" data-tab="deposits" onclick="tab('deposits',this)">طلبات الإيداع</button><button class="nav" data-tab="withdrawals" onclick="tab('withdrawals',this)">طلبات السحب</button><button class="nav" data-tab="activity" onclick="tab('activity',this)">سجل النشاط</button></aside>
+<main class="content">
+<div id="usersView" class="panel">
+<div class="toolbar"><h2>إدارة المستخدمين</h2><input id="search" placeholder="ابحث بالاسم أو البريد..." style="max-width:260px" oninput="renderUsers()"></div>
+<div class="table-wrap"><table><thead><tr><th>الاسم</th><th>البريد</th><th>الرصيد التجريبي</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="usersRows"></tbody></table></div>
+</div>
+<div id="depositsView" class="panel hidden"><h2>طلبات الإيداع التجريبية</h2><div class="table-wrap"><table><thead><tr><th>المستخدم</th><th>المبلغ</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="depositRows"></tbody></table></div></div>
+<div id="withdrawalsView" class="panel hidden"><h2>طلبات السحب التجريبية</h2><div class="table-wrap"><table><thead><tr><th>المستخدم</th><th>المبلغ</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="withdrawRows"></tbody></table></div></div>
+<div id="activityView" class="panel hidden"><h2>سجل النشاط</h2><div id="activityRows" class="muted"></div></div>
+</main></div>
+</section>
+</div>
+<div id="modal" class="modal hidden"><div class="modalbox"><div class="toolbar"><h2 id="modalTitle">إضافة مستخدم</h2><button class="secondary small" onclick="closeModal()">إغلاق</button></div><label>اسم المستخدم</label><input id="uName" placeholder="الاسم"><label>البريد الإلكتروني</label><input id="uEmail" type="email" placeholder="name@example.com"><label>رصيد تجريبي (USD)</label><input id="uBalance" type="number" min="0" step="0.01" value="0"><label>الحالة</label><select id="uStatus"><option value="نشط">نشط</option><option value="موقوف">موقوف</option></select><button class="full" onclick="saveUser()">حفظ المستخدم</button><div class="muted" id="editHint"></div></div></div>
+<footer>Elite Investment · نموذج أولي للعرض فقط · لا يمثل خدمة استثمار أو منصة مالية مرخصة</footer>
+<script>
+const seed={users:[
+{id:1,name:"أحمد علي",email:"ahmed@example.com",balance:250,status:"نشط"},
+{id:2,name:"سارة حسن",email:"sara@example.com",balance:120,status:"نشط"},
+{id:3,name:"محمد كريم",email:"mohammed@example.com",balance:0,status:"موقوف"}],
+deposits:[{id:1,user:"أحمد علي",amount:100,status:"معلق"},{id:2,user:"سارة حسن",amount:50,status:"مقبول"}],
+withdrawals:[{id:1,user:"أحمد علي",amount:25,status:"معلق"}],
+activity:["تم إنشاء نسخة العرض التجريبية."]};
+let data=JSON.parse(localStorage.getItem("eliteDemoData")||"null")||seed;let editing=null;
+function persist(){localStorage.setItem("eliteDemoData",JSON.stringify(data));render()}
+function login(){if(document.getElementById("pin").value==="2468"){document.getElementById("login").classList.add("hidden");document.getElementById("dashboard").classList.remove("hidden");document.getElementById("logout").classList.remove("hidden");render()}else document.getElementById("loginErr").textContent="رمز الدخول غير صحيح."}
+function logout(){document.getElementById("dashboard").classList.add("hidden");document.getElementById("login").classList.remove("hidden");document.getElementById("logout").classList.add("hidden");document.getElementById("pin").value=""}
+function tab(name,btn){document.querySelectorAll(".side .nav").forEach(x=>x.classList.remove("active"));btn.classList.add("active");["users","deposits","withdrawals","activity"].forEach(x=>document.getElementById(x+"View").classList.toggle("hidden",x!==name))}
+function render(){document.getElementById("countUsers").textContent=data.users.length;document.getElementById("totalBalance").textContent=data.users.reduce((s,u)=>s+Number(u.balance||0),0).toFixed(2)+" USD";document.getElementById("pendingDeposits").textContent=data.deposits.filter(x=>x.status==="معلق").length;document.getElementById("pendingWithdrawals").textContent=data.withdrawals.filter(x=>x.status==="معلق").length;renderUsers();renderRequests();document.getElementById("activityRows").innerHTML=data.activity.map(x=>"<p>• "+esc(x)+"</p>").join("")}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderUsers(){let q=(document.getElementById("search")?.value||"").toLowerCase();let rows=data.users.filter(u=>(u.name+" "+u.email).toLowerCase().includes(q));document.getElementById("usersRows").innerHTML=rows.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${Number(u.balance).toFixed(2)} USD</td><td><span class="pill ${u.status==="نشط"?"ok":"no"}">${u.status}</span></td><td><button class="secondary small" onclick="editUser(${u.id})">تعديل</button> <button class="danger small" onclick="removeUser(${u.id})">حذف</button></td></tr>`).join("")||'<tr><td colspan="5" class="empty">لا يوجد مستخدمون</td></tr>'}
+function renderRequests(){for(const [key,id] of [["deposits","depositRows"],["withdrawals","withdrawRows"]]){document.getElementById(id).innerHTML=data[key].map(r=>`<tr><td>${esc(r.user)}</td><td>${Number(r.amount).toFixed(2)} USD</td><td><span class="pill ${r.status==="معلق"?"wait":r.status==="مقبول"?"ok":"no"}">${r.status}</span></td><td>${r.status==="معلق"?`<button class="small" onclick="decide('${key}',${r.id},'مقبول')">قبول تجريبي</button> <button class="danger small" onclick="decide('${key}',${r.id},'مرفوض')">رفض</button>`:"—"}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">لا توجد طلبات</td></tr>'}}
+function openUser(){editing=null;document.getElementById("modalTitle").textContent="إضافة مستخدم";["uName","uEmail"].forEach(x=>document.getElementById(x).value="");document.getElementById("uBalance").value=0;document.getElementById("uStatus").value="نشط";document.getElementById("modal").classList.remove("hidden")}
+function editUser(id){let u=data.users.find(x=>x.id===id);editing=id;document.getElementById("modalTitle").textContent="تعديل المستخدم";document.getElementById("uName").value=u.name;document.getElementById("uEmail").value=u.email;document.getElementById("uBalance").value=u.balance;document.getElementById("uStatus").value=u.status;document.getElementById("modal").classList.remove("hidden")}
+function closeModal(){document.getElementById("modal").classList.add("hidden")}
+function saveUser(){let name=document.getElementById("uName").value.trim(),email=document.getElementById("uEmail").value.trim(),balance=Number(document.getElementById("uBalance").value),status=document.getElementById("uStatus").value;if(!name||!email||!Number.isFinite(balance)||balance<0){alert("يرجى إدخال بيانات صحيحة.");return}if(editing){Object.assign(data.users.find(x=>x.id===editing),{name,email,balance,status})}else data.users.push({id:Date.now(),name,email,balance,status});data.activity.unshift((editing?"تم تعديل بيانات ":"تمت إضافة ")+name);closeModal();persist()}
+function removeUser(id){let u=data.users.find(x=>x.id===id);if(confirm("حذف المستخدم "+u.name+" من بيانات العرض؟")){data.users=data.users.filter(x=>x.id!==id);data.activity.unshift("تم حذف "+u.name+" من بيانات العرض");persist()}}
+function decide(key,id,status){let r=data[key].find(x=>x.id===id);r.status=status;data.activity.unshift("تم تحديث طلب "+(key==="deposits"?"إيداع":"سحب")+" لـ "+r.user+" إلى "+status+" (تجريبي)");persist()}
+</script>
+</body></html>
