@@ -3,88 +3,158 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Elite Investment — لوحة تجريبية</title>
+<title>Elite Investment — نموذج تجريبي</title>
 <style>
 :root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263650;--gold:#d8b66a;--text:#eef3fb;--muted:#9aabc2;--green:#42c99a;--red:#ef7777;--blue:#77a9ff}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1220,#101b2d);color:var(--text);font-family:Tahoma,Arial,sans-serif}
-header{padding:18px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1220,#101b2d);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:16px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#0b1220cc}
 .brand{font-size:22px;font-weight:700;color:var(--gold);letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:4px}
-.wrap{max-width:1180px;margin:28px auto;padding:0 18px}.notice{background:#332b1b;border:1px solid #6b5730;color:#f5dfac;padding:12px 15px;border-radius:12px;font-size:13px;line-height:1.8;margin-bottom:20px}
-.login{max-width:420px;margin:65px auto;background:var(--panel);padding:28px;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 55px #0005}
+.wrap{max-width:1180px;margin:26px auto;padding:0 16px}.notice{background:#332b1b;border:1px solid #6b5730;color:#f5dfac;padding:12px 15px;border-radius:12px;font-size:13px;line-height:1.9;margin-bottom:18px}
+.login{max-width:460px;margin:38px auto;background:var(--panel);padding:26px;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 55px #0005}
 h1,h2,h3{margin-top:0}h1{font-size:24px}h2{font-size:19px}p{color:var(--muted);line-height:1.8}
 label{display:block;font-size:13px;color:var(--muted);margin:13px 0 7px}input,select{width:100%;padding:12px;background:#0d1728;border:1px solid var(--line);border-radius:9px;color:var(--text);font:inherit}
 button{border:0;border-radius:9px;padding:11px 16px;font:inherit;cursor:pointer;background:var(--gold);color:#182033;font-weight:700}
 button.secondary{background:#263650;color:var(--text)}button.danger{background:#552c36;color:#ffd9df}button.small{padding:7px 10px;font-size:12px}
-.full{width:100%;margin-top:18px}.muted{color:var(--muted);font-size:12px}.hidden{display:none!important}
-.top-actions{display:flex;gap:9px;align-items:center}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
-.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px}
+button:disabled{opacity:.5;cursor:not-allowed}.full{width:100%;margin-top:16px}.muted{color:var(--muted);font-size:12px}.hidden{display:none!important}
+.top-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.stat,.panel,.package{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px}
 .stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:24px;margin-top:10px;color:var(--gold)}
 .layout{display:grid;grid-template-columns:220px 1fr;gap:16px}.side{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;height:max-content}
 .nav{display:block;width:100%;text-align:right;background:transparent;color:var(--muted);margin:4px 0;font-weight:400}.nav.active,.nav:hover{background:#263650;color:white}
 .content{min-width:0}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:12px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{color:var(--muted);font-weight:400}td{color:#e5edf8}.table-wrap{overflow:auto}
 .pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#263650;color:#cbd8eb;font-size:11px}.pill.ok{background:#153d35;color:#83e3c2}.pill.wait{background:#4b3b20;color:#f2d18a}.pill.no{background:#4a2730;color:#ffb1ba}
-.modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:18px}.modalbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;width:min(440px,100%)}
 .empty{padding:25px;text-align:center;color:var(--muted)}footer{text-align:center;color:#71829b;padding:30px;font-size:11px}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto;gap:5px}.nav{white-space:nowrap;width:auto}.side h3{display:none}}
-@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.stat strong{font-size:20px}.wrap{margin:18px auto;padding:0 12px}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.tabs button{background:#263650;color:var(--text)}.tabs button.active{background:var(--gold);color:#182033}
+.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.package h3{color:var(--gold);margin-bottom:8px}.package .amount{font-size:25px;font-weight:bold;margin:12px 0}.package p{font-size:13px}
+.modal{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:18px;z-index:5}.modalbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;width:min(460px,100%);max-height:90vh;overflow:auto}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}.success{color:var(--green)}.error{color:#ff9da7}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto;gap:5px}.nav{white-space:nowrap;width:auto}.side h3{display:none}.packages{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.stat strong{font-size:19px}.wrap{margin:16px auto;padding:0 11px}.packages{grid-template-columns:1fr}.brand{font-size:19px}}
 </style>
 </head>
 <body>
-<header><div class="brand">ELITE INVESTMENT <small>لوحة إدارة تجريبية</small></div><div class="top-actions"><span class="pill">DEMO · USD</span><button class="secondary small hidden" id="logout" onclick="logout()">تسجيل الخروج</button></div></header>
+<header>
+  <div class="brand">ELITE INVESTMENT <small>منصة تجريبية لإدارة الحسابات والطلبات</small></div>
+  <div class="top-actions"><span class="pill">DEMO · USD</span><span id="who" class="muted"></span><button class="secondary small hidden" id="logoutBtn" onclick="logout()">تسجيل الخروج</button></div>
+</header>
 <div class="wrap">
-<div class="notice">نسخة تجريبية فقط: البيانات محفوظة محلياً في هذا المتصفح. لا توجد أموال حقيقية أو تحويلات أو تداول أو أرباح فعلية. لا تستخدمها لإدارة أموال العملاء أو كلمات مرور حقيقية.</div>
-<section id="login" class="login">
-<h1>دخول المدير</h1><p>سجّل الدخول إلى لوحة التحكم التجريبية.</p>
-<label>رمز الدخول التجريبي</label><input id="pin" type="password" inputmode="numeric" placeholder="أدخل الرمز 2468">
-<button class="full" onclick="login()">دخول إلى لوحة المدير</button>
-<p class="muted">رمز العرض: 2468 — هذا الرمز ليس حماية أمنية حقيقية.</p><div id="loginErr" class="muted" style="color:#ff9da7"></div>
+<div class="notice"><b>تنبيه مهم:</b> هذه نسخة تجريبية فقط. البيانات محفوظة في هذا المتصفح ولا يوجد اتصال فعلي بقاعدة البيانات أو تحويل أموال أو أرباح. لا تستخدم كلمات مرور حقيقية ولا تستقبل أموالاً حقيقية. تسجيل الدخول هنا للعرض فقط وليس نظام حماية إنتاجياً.</div>
+
+<section id="auth" class="login">
+  <h1>مرحباً بك في Elite</h1>
+  <p>أنشئ حساباً تجريبياً أو ادخل إلى حسابك على هذا الجهاز.</p>
+  <div class="tabs"><button id="loginTab" class="active" onclick="showAuth('login')">تسجيل الدخول</button><button id="registerTab" onclick="showAuth('register')">إنشاء حساب</button><button onclick="showAuth('admin')">دخول المدير</button></div>
+  <div id="loginForm">
+    <label>رقم الهاتف</label><input id="loginPhone" inputmode="tel" autocomplete="off" placeholder="أدخل رقم الهاتف">
+    <label>كلمة المرور</label><input id="loginPassword" type="password" autocomplete="new-password" placeholder="كلمة المرور">
+    <button class="full" onclick="userLogin()">دخول</button>
+  </div>
+  <div id="registerForm" class="hidden">
+    <label>الاسم الكامل</label><input id="regName" autocomplete="off" placeholder="الاسم الكامل">
+    <label>رقم الهاتف</label><input id="regPhone" inputmode="tel" autocomplete="off" placeholder="رقم الهاتف">
+    <label>كلمة المرور التجريبية</label><input id="regPassword" type="password" autocomplete="new-password" placeholder="اختر كلمة مرور للعرض فقط">
+    <button class="full" onclick="registerUser()">إنشاء الحساب التجريبي</button>
+  </div>
+  <div id="adminForm" class="hidden">
+    <label>رمز المدير التجريبي</label><input id="adminPin" type="password" inputmode="numeric" placeholder="رمز العرض 2468">
+    <button class="full" onclick="adminLogin()">دخول لوحة المدير</button>
+    <p class="muted">رمز العرض 2468 ليس حماية حقيقية ويجب تغييره عند بناء نظام مصادقة آمن.</p>
+  </div>
+  <div id="authMessage" class="muted" role="status" aria-live="polite"></div>
 </section>
-<section id="dashboard" class="hidden">
-<div class="toolbar"><div><h1 style="margin-bottom:4px">مرحباً بك، مدير Elite</h1><span class="muted">نظرة عامة على بيانات العرض التجريبية</span></div><button onclick="openUser()">＋ إضافة مستخدم</button></div>
-<div class="grid">
-<div class="stat"><span>إجمالي المستخدمين</span><strong id="countUsers">0</strong></div>
-<div class="stat"><span>إجمالي الأرصدة التجريبية</span><strong id="totalBalance">0 USD</strong></div>
-<div class="stat"><span>طلبات الإيداع المعلقة</span><strong id="pendingDeposits">0</strong></div>
-<div class="stat"><span>طلبات السحب المعلقة</span><strong id="pendingWithdrawals">0</strong></div>
-</div>
-<div class="layout">
-<aside class="side"><button class="nav active" data-tab="users" onclick="tab('users',this)">المستخدمون</button><button class="nav" data-tab="deposits" onclick="tab('deposits',this)">طلبات الإيداع</button><button class="nav" data-tab="withdrawals" onclick="tab('withdrawals',this)">طلبات السحب</button><button class="nav" data-tab="activity" onclick="tab('activity',this)">سجل النشاط</button></aside>
-<main class="content">
-<div id="usersView" class="panel">
-<div class="toolbar"><h2>إدارة المستخدمين</h2><input id="search" placeholder="ابحث بالاسم أو البريد..." style="max-width:260px" oninput="renderUsers()"></div>
-<div class="table-wrap"><table><thead><tr><th>الاسم</th><th>البريد</th><th>الرصيد التجريبي</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="usersRows"></tbody></table></div>
-</div>
-<div id="depositsView" class="panel hidden"><h2>طلبات الإيداع التجريبية</h2><div class="table-wrap"><table><thead><tr><th>المستخدم</th><th>المبلغ</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="depositRows"></tbody></table></div></div>
-<div id="withdrawalsView" class="panel hidden"><h2>طلبات السحب التجريبية</h2><div class="table-wrap"><table><thead><tr><th>المستخدم</th><th>المبلغ</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="withdrawRows"></tbody></table></div></div>
-<div id="activityView" class="panel hidden"><h2>سجل النشاط</h2><div id="activityRows" class="muted"></div></div>
-</main></div>
+
+<section id="userApp" class="hidden">
+  <div class="toolbar"><div><h1>لوحة المستخدم</h1><span class="muted" id="welcomeUser"></span></div><span class="pill">حساب تجريبي</span></div>
+  <div class="grid">
+    <div class="stat"><span>رصيد المحفظة التجريبي</span><strong id="userBalance">0.00 USD</strong></div>
+    <div class="stat"><span>استثماراتي التجريبية</span><strong id="userInvestments">0</strong></div>
+    <div class="stat"><span>طلبات الإيداع المعلقة</span><strong id="userPendingDeposits">0</strong></div>
+    <div class="stat"><span>طلبات السحب المعلقة</span><strong id="userPendingWithdrawals">0</strong></div>
+  </div>
+  <div class="layout">
+    <aside class="side">
+      <button class="nav active" onclick="userTab('overview',this)">الرئيسية</button>
+      <button class="nav" onclick="userTab('packages',this)">باقات العرض</button>
+      <button class="nav" onclick="userTab('deposit',this)">طلب إيداع</button>
+      <button class="nav" onclick="userTab('withdraw',this)">طلب سحب</button>
+      <button class="nav" onclick="userTab('history',this)">سجل طلباتي</button>
+    </aside>
+    <main class="content">
+      <div id="uOverview" class="panel"><h2>أهلاً بك في Elite Investment</h2><p>من هنا تقدر تشوف ملخص حسابك التجريبي وتستعرض الباقات وترسل طلبات تجريبية.</p><p class="muted">أي رصيد أو طلب يظهر هنا هو بيانات عرض فقط ولا يمثل أموالاً أو التزاماً بالدفع.</p></div>
+      <div id="uPackages" class="panel hidden"><h2>باقات تجريبية</h2><div class="packages" id="packageCards"></div></div>
+      <div id="uDeposit" class="panel hidden"><h2>إنشاء طلب إيداع تجريبي</h2><label>المبلغ بالدولار</label><input id="depositAmount" type="number" min="1" step="0.01" placeholder="مثال: 50"><button onclick="createRequest('deposit')">إرسال الطلب التجريبي</button><p class="muted">لا تحول أي أموال. الطلب يسجل للعرض فقط.</p></div>
+      <div id="uWithdraw" class="panel hidden"><h2>إنشاء طلب سحب تجريبي</h2><label>المبلغ بالدولار</label><input id="withdrawAmount" type="number" min="1" step="0.01" placeholder="مثال: 20"><button onclick="createRequest('withdraw')">إرسال الطلب التجريبي</button><p class="muted">لا يوجد تحويل مالي فعلي في هذه النسخة.</p></div>
+      <div id="uHistory" class="panel hidden"><h2>سجل طلباتي</h2><div class="table-wrap"><table><thead><tr><th>النوع</th><th>المبلغ</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody id="userHistory"></tbody></table></div></div>
+    </main>
+  </div>
+</section>
+
+<section id="adminApp" class="hidden">
+  <div class="toolbar"><div><h1>لوحة إدارة Elite</h1><span class="muted">إدارة بيانات العرض التجريبية</span></div><span class="pill">ADMIN · DEMO</span></div>
+  <div class="grid">
+    <div class="stat"><span>إجمالي الحسابات</span><strong id="adminUsersCount">0</strong></div>
+    <div class="stat"><span>إجمالي الأرصدة التجريبية</span><strong id="adminBalance">0 USD</strong></div>
+    <div class="stat"><span>طلبات الإيداع المعلقة</span><strong id="adminDeposits">0</strong></div>
+    <div class="stat"><span>طلبات السحب المعلقة</span><strong id="adminWithdrawals">0</strong></div>
+  </div>
+  <div class="layout">
+    <aside class="side">
+      <button class="nav active" onclick="adminTab('users',this)">المستخدمون</button>
+      <button class="nav" onclick="adminTab('deposits',this)">طلبات الإيداع</button>
+      <button class="nav" onclick="adminTab('withdrawals',this)">طلبات السحب</button>
+      <button class="nav" onclick="adminTab('activity',this)">سجل النشاط</button>
+    </aside>
+    <main class="content">
+      <div id="aUsers" class="panel"><div class="toolbar"><h2>إدارة المستخدمين</h2><input id="adminSearch" placeholder="ابحث بالاسم أو الهاتف" style="max-width:260px" oninput="renderAdminUsers()"></div><div class="table-wrap"><table><thead><tr><th>الاسم</th><th>الهاتف</th><th>الرصيد التجريبي</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="adminUserRows"></tbody></table></div></div>
+      <div id="aDeposits" class="panel hidden"><h2>طلبات الإيداع</h2><div class="table-wrap"><table><thead><tr><th>المستخدم</th><th>المبلغ</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="adminDepositRows"></tbody></table></div></div>
+      <div id="aWithdrawals" class="panel hidden"><h2>طلبات السحب</h2><div class="table-wrap"><table><thead><tr><th>المستخدم</th><th>المبلغ</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="adminWithdrawRows"></tbody></table></div></div>
+      <div id="aActivity" class="panel hidden"><h2>سجل النشاط</h2><div id="adminActivity" class="muted"></div></div>
+    </main>
+  </div>
 </section>
 </div>
-<div id="modal" class="modal hidden"><div class="modalbox"><div class="toolbar"><h2 id="modalTitle">إضافة مستخدم</h2><button class="secondary small" onclick="closeModal()">إغلاق</button></div><label>اسم المستخدم</label><input id="uName" placeholder="الاسم"><label>البريد الإلكتروني</label><input id="uEmail" type="email" placeholder="name@example.com"><label>رصيد تجريبي (USD)</label><input id="uBalance" type="number" min="0" step="0.01" value="0"><label>الحالة</label><select id="uStatus"><option value="نشط">نشط</option><option value="موقوف">موقوف</option></select><button class="full" onclick="saveUser()">حفظ المستخدم</button><div class="muted" id="editHint"></div></div></div>
-<footer>Elite Investment · نموذج أولي للعرض فقط · لا يمثل خدمة استثمار أو منصة مالية مرخصة</footer>
+<div id="editModal" class="modal hidden"><div class="modalbox"><div class="toolbar"><h2>تعديل حساب تجريبي</h2><button class="secondary small" onclick="closeEdit()">إغلاق</button></div><input id="editId" type="hidden"><label>الاسم</label><input id="editName"><label>الرصيد التجريبي USD</label><input id="editBalance" type="number" min="0" step="0.01"><label>الحالة</label><select id="editStatus"><option value="نشط">نشط</option><option value="موقوف">موقوف</option></select><button class="full" onclick="saveEdit()">حفظ التعديلات</button></div></div>
+<footer>Elite Investment · نموذج أولي للعرض فقط · غير متصل بنظام مالي حقيقي أو خدمة استثمار مرخصة</footer>
+
 <script>
-const seed={users:[
-{id:1,name:"أحمد علي",email:"ahmed@example.com",balance:250,status:"نشط"},
-{id:2,name:"سارة حسن",email:"sara@example.com",balance:120,status:"نشط"},
-{id:3,name:"محمد كريم",email:"mohammed@example.com",balance:0,status:"موقوف"}],
-deposits:[{id:1,user:"أحمد علي",amount:100,status:"معلق"},{id:2,user:"سارة حسن",amount:50,status:"مقبول"}],
-withdrawals:[{id:1,user:"أحمد علي",amount:25,status:"معلق"}],
-activity:["تم إنشاء نسخة العرض التجريبية."]};
-let data=JSON.parse(localStorage.getItem("eliteDemoData")||"null")||seed;let editing=null;
-function persist(){localStorage.setItem("eliteDemoData",JSON.stringify(data));render()}
-function login(){if(document.getElementById("pin").value==="2468"){document.getElementById("login").classList.add("hidden");document.getElementById("dashboard").classList.remove("hidden");document.getElementById("logout").classList.remove("hidden");render()}else document.getElementById("loginErr").textContent="رمز الدخول غير صحيح."}
-function logout(){document.getElementById("dashboard").classList.add("hidden");document.getElementById("login").classList.remove("hidden");document.getElementById("logout").classList.add("hidden");document.getElementById("pin").value=""}
-function tab(name,btn){document.querySelectorAll(".side .nav").forEach(x=>x.classList.remove("active"));btn.classList.add("active");["users","deposits","withdrawals","activity"].forEach(x=>document.getElementById(x+"View").classList.toggle("hidden",x!==name))}
-function render(){document.getElementById("countUsers").textContent=data.users.length;document.getElementById("totalBalance").textContent=data.users.reduce((s,u)=>s+Number(u.balance||0),0).toFixed(2)+" USD";document.getElementById("pendingDeposits").textContent=data.deposits.filter(x=>x.status==="معلق").length;document.getElementById("pendingWithdrawals").textContent=data.withdrawals.filter(x=>x.status==="معلق").length;renderUsers();renderRequests();document.getElementById("activityRows").innerHTML=data.activity.map(x=>"<p>• "+esc(x)+"</p>").join("")}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function renderUsers(){let q=(document.getElementById("search")?.value||"").toLowerCase();let rows=data.users.filter(u=>(u.name+" "+u.email).toLowerCase().includes(q));document.getElementById("usersRows").innerHTML=rows.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${Number(u.balance).toFixed(2)} USD</td><td><span class="pill ${u.status==="نشط"?"ok":"no"}">${u.status}</span></td><td><button class="secondary small" onclick="editUser(${u.id})">تعديل</button> <button class="danger small" onclick="removeUser(${u.id})">حذف</button></td></tr>`).join("")||'<tr><td colspan="5" class="empty">لا يوجد مستخدمون</td></tr>'}
-function renderRequests(){for(const [key,id] of [["deposits","depositRows"],["withdrawals","withdrawRows"]]){document.getElementById(id).innerHTML=data[key].map(r=>`<tr><td>${esc(r.user)}</td><td>${Number(r.amount).toFixed(2)} USD</td><td><span class="pill ${r.status==="معلق"?"wait":r.status==="مقبول"?"ok":"no"}">${r.status}</span></td><td>${r.status==="معلق"?`<button class="small" onclick="decide('${key}',${r.id},'مقبول')">قبول تجريبي</button> <button class="danger small" onclick="decide('${key}',${r.id},'مرفوض')">رفض</button>`:"—"}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">لا توجد طلبات</td></tr>'}}
-function openUser(){editing=null;document.getElementById("modalTitle").textContent="إضافة مستخدم";["uName","uEmail"].forEach(x=>document.getElementById(x).value="");document.getElementById("uBalance").value=0;document.getElementById("uStatus").value="نشط";document.getElementById("modal").classList.remove("hidden")}
-function editUser(id){let u=data.users.find(x=>x.id===id);editing=id;document.getElementById("modalTitle").textContent="تعديل المستخدم";document.getElementById("uName").value=u.name;document.getElementById("uEmail").value=u.email;document.getElementById("uBalance").value=u.balance;document.getElementById("uStatus").value=u.status;document.getElementById("modal").classList.remove("hidden")}
-function closeModal(){document.getElementById("modal").classList.add("hidden")}
-function saveUser(){let name=document.getElementById("uName").value.trim(),email=document.getElementById("uEmail").value.trim(),balance=Number(document.getElementById("uBalance").value),status=document.getElementById("uStatus").value;if(!name||!email||!Number.isFinite(balance)||balance<0){alert("يرجى إدخال بيانات صحيحة.");return}if(editing){Object.assign(data.users.find(x=>x.id===editing),{name,email,balance,status})}else data.users.push({id:Date.now(),name,email,balance,status});data.activity.unshift((editing?"تم تعديل بيانات ":"تمت إضافة ")+name);closeModal();persist()}
-function removeUser(id){let u=data.users.find(x=>x.id===id);if(confirm("حذف المستخدم "+u.name+" من بيانات العرض؟")){data.users=data.users.filter(x=>x.id!==id);data.activity.unshift("تم حذف "+u.name+" من بيانات العرض");persist()}}
-function decide(key,id,status){let r=data[key].find(x=>x.id===id);r.status=status;data.activity.unshift("تم تحديث طلب "+(key==="deposits"?"إيداع":"سحب")+" لـ "+r.user+" إلى "+status+" (تجريبي)");persist()}
+const STORAGE_KEY='eliteDemoV2';
+const packages=[
+ {id:'starter',name:'الباقة التجريبية الأولى',amount:50,period:'عرض توضيحي',description:'باقة واجهة للتجربة فقط، بلا عائد أو استثمار حقيقي.'},
+ {id:'growth',name:'الباقة التجريبية الثانية',amount:100,period:'عرض توضيحي',description:'تجربة عرض تفاصيل باقة افتراضية.'},
+ {id:'elite',name:'باقة Elite التجريبية',amount:250,period:'عرض توضيحي',description:'باقة افتراضية لا تنشئ أرباحاً أو التزاماً مالياً.'}
+];
+const initial={users:[],requests:[],activity:['تم إنشاء مساحة العرض التجريبية.']};
+let db=loadDB(),currentUserId=null,isAdmin=false;
+function loadDB(){try{const x=JSON.parse(localStorage.getItem(STORAGE_KEY));if(x&&Array.isArray(x.users)&&Array.isArray(x.requests))return x;}catch(e){}return structuredClone(initial);}
+function saveDB(){localStorage.setItem(STORAGE_KEY,JSON.stringify(db));}
+function money(n){return Number(n||0).toFixed(2)+' USD'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function msg(t,kind=''){const el=document.getElementById('authMessage');el.textContent=t;el.className='muted '+(kind||'');}
+function showAuth(which){['loginForm','registerForm','adminForm'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==({login:'loginForm',register:'registerForm',admin:'adminForm'}[which])));['loginTab','registerTab'].forEach(id=>document.getElementById(id).classList.remove('active'));if(which==='login')document.getElementById('loginTab').classList.add('active');if(which==='register')document.getElementById('registerTab').classList.add('active');msg('');}
+function cleanPhone(p){return p.replace(/[^\d+]/g,'');}
+function registerUser(){const name=document.getElementById('regName').value.trim(),phone=cleanPhone(document.getElementById('regPhone').value.trim()),password=document.getElementById('regPassword').value;if(name.length<2||phone.length<6||password.length<4){msg('أدخل الاسم ورقم هاتف صحيحاً وكلمة مرور من 4 أحرف على الأقل.','error');return;}if(db.users.some(u=>u.phone===phone)){msg('رقم الهاتف مسجل مسبقاً على هذا الجهاز.','error');return;}const user={id:Date.now(),name,phone,password,balance:0,status:'نشط',createdAt:new Date().toLocaleString('ar')};db.users.push(user);db.activity.unshift('تم إنشاء حساب تجريبي: '+name);saveDB();currentUserId=user.id;openUserApp();msg('تم إنشاء الحساب التجريبي بنجاح.','success');}
+function userLogin(){const phone=cleanPhone(document.getElementById('loginPhone').value.trim()),password=document.getElementById('loginPassword').value;const user=db.users.find(u=>u.phone===phone&&u.password===password);if(!user){msg('رقم الهاتف أو كلمة المرور غير صحيحة.','error');return;}if(user.status!=='نشط'){msg('هذا الحساب موقوف في نسخة العرض.','error');return;}currentUserId=user.id;openUserApp();}
+function adminLogin(){if(document.getElementById('adminPin').value!=='2468'){msg('رمز المدير التجريبي غير صحيح.','error');return;}isAdmin=true;openAdminApp();}
+function hideAll(){['auth','userApp','adminApp'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById('logoutBtn').classList.add('hidden');document.getElementById('who').textContent='';}
+function openUserApp(){const u=db.users.find(x=>x.id===currentUserId);if(!u){logout();return;}hideAll();document.getElementById('userApp').classList.remove('hidden');document.getElementById('logoutBtn').classList.remove('hidden');document.getElementById('who').textContent=u.name;document.getElementById('welcomeUser').textContent='مرحباً '+u.name+' — حساب تجريبي';renderUser();}
+function openAdminApp(){hideAll();document.getElementById('adminApp').classList.remove('hidden');document.getElementById('logoutBtn').classList.remove('hidden');document.getElementById('who').textContent='المدير';renderAdmin();}
+function logout(){currentUserId=null;isAdmin=false;hideAll();document.getElementById('auth').classList.remove('hidden');document.getElementById('loginPassword').value='';document.getElementById('adminPin').value='';showAuth('login');}
+function userTab(name,btn){document.querySelectorAll('#userApp .side .nav').forEach(x=>x.classList.remove('active'));btn.classList.add('active');const map={overview:'uOverview',packages:'uPackages',deposit:'uDeposit',withdraw:'uWithdraw',history:'uHistory'};Object.values(map).forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById(map[name]).classList.remove('hidden');}
+function adminTab(name,btn){document.querySelectorAll('#adminApp .side .nav').forEach(x=>x.classList.remove('active'));btn.classList.add('active');const map={users:'aUsers',deposits:'aDeposits',withdrawals:'aWithdrawals',activity:'aActivity'};Object.values(map).forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById(map[name]).classList.remove('hidden');}
+function renderUser(){const u=db.users.find(x=>x.id===currentUserId);if(!u)return;const req=db.requests.filter(r=>r.userId===u.id);document.getElementById('userBalance').textContent=money(u.balance);document.getElementById('userInvestments').textContent='0';document.getElementById('userPendingDeposits').textContent=req.filter(r=>r.type==='إيداع'&&r.status==='معلق').length;document.getElementById('userPendingWithdrawals').textContent=req.filter(r=>r.type==='سحب'&&r.status==='معلق').length;document.getElementById('packageCards').innerHTML=packages.map(p=>`<div class="package"><h3>${esc(p.name)}</h3><div class="amount">${money(p.amount)}</div><p>${esc(p.description)}</p><span class="pill">${esc(p.period)}</span><button class="full" onclick="selectPackage('${p.id}')">عرض الباقة</button></div>`).join('');document.getElementById('userHistory').innerHTML=req.slice().reverse().map(r=>`<tr><td>${r.type}</td><td>${money(r.amount)}</td><td>${statusPill(r.status)}</td><td>${esc(r.date)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">لا توجد طلبات حتى الآن</td></tr>';}
+function selectPackage(id){const p=packages.find(x=>x.id===id);alert(p.name+'\\n'+money(p.amount)+'\\nهذه باقة عرض فقط ولا تنشئ استثماراً أو أرباحاً.');}
+function createRequest(type){const field=type==='deposit'?'depositAmount':'withdrawAmount',amount=Number(document.getElementById(field).value),u=db.users.find(x=>x.id===currentUserId);if(!u||!Number.isFinite(amount)||amount<=0){alert('أدخل مبلغاً صحيحاً أكبر من صفر.');return;}if(type==='withdraw'&&amount>Number(u.balance)){alert('المبلغ أكبر من الرصيد التجريبي المتاح.');return;}db.requests.push({id:Date.now(),userId:u.id,userName:u.name,type:type==='deposit'?'إيداع':'سحب',amount,status:'معلق',date:new Date().toLocaleString('ar')});db.activity.unshift('طلب '+(type==='deposit'?'إيداع':'سحب')+' تجريبي من '+u.name+' بقيمة '+money(amount));saveDB();document.getElementById(field).value='';renderUser();alert('تم تسجيل الطلب التجريبي. لا يوجد تحويل أموال فعلي.');}
+function statusPill(s){const c=s==='مقبول'?'ok':s==='مرفوض'?'no':'wait';return `<span class="pill ${c}">${esc(s)}</span>`;}
+function renderAdmin(){document.getElementById('adminUsersCount').textContent=db.users.length;document.getElementById('adminBalance').textContent=money(db.users.reduce((s,u)=>s+Number(u.balance||0),0));document.getElementById('adminDeposits').textContent=db.requests.filter(r=>r.type==='إيداع'&&r.status==='معلق').length;document.getElementById('adminWithdrawals').textContent=db.requests.filter(r=>r.type==='سحب'&&r.status==='معلق').length;renderAdminUsers();renderAdminRequests();document.getElementById('adminActivity').innerHTML=db.activity.map(x=>'<p>• '+esc(x)+'</p>').join('')||'<p>لا يوجد نشاط</p>';}
+function renderAdminUsers(){const q=(document.getElementById('adminSearch').value||'').toLowerCase();const rows=db.users.filter(u=>(u.name+' '+u.phone).toLowerCase().includes(q));document.getElementById('adminUserRows').innerHTML=rows.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.phone)}</td><td>${money(u.balance)}</td><td>${statusPill(u.status)}</td><td><button class="secondary small" onclick="editUser(${u.id})">تعديل</button> <button class="danger small" onclick="toggleUser(${u.id})">${u.status==='نشط'?'إيقاف':'تفعيل'}</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا توجد حسابات</td></tr>';}
+function renderAdminRequests(){for(const [type,id] of [['إيداع','adminDepositRows'],['سحب','adminWithdrawRows']]){const rows=db.requests.filter(r=>r.type===type);document.getElementById(id).innerHTML=rows.map(r=>`<tr><td>${esc(r.userName)}</td><td>${money(r.amount)}</td><td>${statusPill(r.status)}</td><td>${r.status==='معلق'?`<button class="small" onclick="decideRequest(${r.id},'مقبول')">قبول تجريبي</button> <button class="danger small" onclick="decideRequest(${r.id},'مرفوض')">رفض</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">لا توجد طلبات</td></tr>';}}
+function editUser(id){const u=db.users.find(x=>x.id===id);if(!u)return;document.getElementById('editId').value=id;document.getElementById('editName').value=u.name;document.getElementById('editBalance').value=u.balance;document.getElementById('editStatus').value=u.status;document.getElementById('editModal').classList.remove('hidden');}
+function closeEdit(){document.getElementById('editModal').classList.add('hidden');}
+function saveEdit(){const id=Number(document.getElementById('editId').value),u=db.users.find(x=>x.id===id),name=document.getElementById('editName').value.trim(),balance=Number(document.getElementById('editBalance').value);if(!u||!name||!Number.isFinite(balance)||balance<0){alert('تحقق من البيانات.');return;}Object.assign(u,{name,balance,status:document.getElementById('editStatus').value});db.activity.unshift('تم تعديل حساب '+name+' في بيانات العرض');saveDB();closeEdit();renderAdmin();}
+function toggleUser(id){const u=db.users.find(x=>x.id===id);if(!u)return;u.status=u.status==='نشط'?'موقوف':'نشط';db.activity.unshift('تم تغيير حالة حساب '+u.name+' إلى '+u.status);saveDB();renderAdmin();}
+function decideRequest(id,status){const r=db.requests.find(x=>x.id===id);if(!r||r.status!=='معلق')return;r.status=status;db.activity.unshift('تم '+status+' طلب '+r.type+' التجريبي للمستخدم '+r.userName);saveDB();renderAdmin();}
+document.getElementById('auth').classList.remove('hidden');
 </script>
-</body></html>
+</body>
+</html>
